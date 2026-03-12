@@ -16,20 +16,24 @@ The naive solution is `Cache::flush()`. This works in simple setups but has sign
 - Can trigger a thundering herd effect when all keys regenerate simultaneously
 - Is not safe in shared cache environments (Redis used by multiple applications)
 
+---
+
+## Example
+
 ```php
-// Key never changes — stale data persists until TTL expires
+// ❌ Static key — stale data persists until TTL expires regardless of updates
 $profile = Cache::remember('user_profile_1', 3600, fn () =>
     User::with('profile')->find(1)
 );
 ```
+
+See [`example.php`](./example.php) for full implementations of both versioning approaches.
 
 ---
 
 ## Solution
 
 Embed a version signal directly in the cache key. When the underlying data changes, the key changes too — making the old cached value unreachable without explicitly deleting it.
-
-Two common approaches:
 
 **1. Timestamp-based key** — uses the model's `updated_at` as a natural version signal:
 
@@ -46,8 +50,6 @@ $profile = Cache::remember($key, 3600, fn () => $user->load('profile'));
 // Invalidate by incrementing — old keys become orphans
 Cache::increment("user:{$user->id}:version");
 ```
-
-See [`example.php`](./example.php) for full implementations of both approaches.
 
 ---
 

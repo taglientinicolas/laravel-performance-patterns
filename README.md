@@ -1,8 +1,14 @@
 # laravel-performance-patterns
 
-A curated collection of production-oriented performance patterns for Laravel applications.
+A collection of production-oriented performance patterns for Laravel applications.
 
-Each pattern documents a real problem encountered in production systems, the recommended solution, and the trade-offs involved. The goal is not to cover every edge case, but to provide clear, technically accurate references for engineers working on scalable Laravel applications.
+Each pattern documents a real problem encountered in production systems, the recommended solution, and the trade-offs involved.
+
+---
+
+## Why performance matters in real systems
+
+Performance problems in Laravel are rarely dramatic at first. They emerge gradually: a query that is fine at 10,000 rows becomes a bottleneck at 1,000,000. A page that loads in 200ms under development takes 4 seconds with real data. The patterns in this repository address the class of issues that are invisible in development and expensive in production.
 
 ---
 
@@ -22,6 +28,10 @@ Each pattern documents a real problem encountered in production systems, the rec
 These patterns focus on the **application and database layer**. Infrastructure-level concerns (CDN, load balancing, horizontal scaling) are outside the scope of this repository.
 
 All examples target **Laravel 9+** and **MySQL/MariaDB** unless otherwise stated. Concepts generally apply to earlier versions with minor adjustments.
+
+**Related repositories**  
+For structural application patterns (service layer, repository, DTOs, error handling), see [php-backend-architecture](https://github.com/taglientinicolas/php-backend-architecture).  
+For design patterns used in real backend systems, see [php-design-patterns-in-practice](https://github.com/taglientinicolas/php-design-patterns-in-practice).
 
 ---
 
